@@ -3,15 +3,37 @@
   <head>
     <base target="_top">
     <style>
-      body { font: 13px/1.5 "Google Sans", Roboto, Arial, sans-serif; margin: 12px; color: #202124; }
+      :root {
+        color-scheme: light dark;
+        --dt-bg: #ffffff;
+        --dt-fg: #202124;
+        --dt-muted: #5f6368;
+        --dt-border: #dadce0;
+        --dt-field-bg: #ffffff;
+        --dt-error: #d93025;
+      }
+      /* Google Docs dark theme: follow the host instead of a hard-coded white sidebar. */
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --dt-bg: #202124;
+          --dt-fg: #e8eaed;
+          --dt-muted: #9aa0a6;
+          --dt-border: #5f6368;
+          --dt-field-bg: #292a2d;
+          --dt-error: #f28b82;
+        }
+      }
+      body { font: 13px/1.5 "Google Sans", Roboto, Arial, sans-serif; margin: 12px;
+             background: var(--dt-bg); color: var(--dt-fg); }
       h3 { font-size: 14px; margin: 0 0 12px; }
-      label { display: block; margin: 10px 0 4px; color: #5f6368; font-size: 12px; }
-      input, select { width: 100%; box-sizing: border-box; padding: 6px; border: 1px solid #dadce0; border-radius: 4px; }
+      label { display: block; margin: 10px 0 4px; color: var(--dt-muted); font-size: 12px; }
+      input, select { width: 100%; box-sizing: border-box; padding: 6px; border: 1px solid var(--dt-border);
+                      border-radius: 4px; color: var(--dt-fg); background: var(--dt-field-bg); }
       button { margin-top: 14px; width: 100%; padding: 9px; background: #1a73e8; color: #fff; border: 0; border-radius: 4px; font-size: 13px; cursor: pointer; }
       button:disabled { background: #9aa0a6; cursor: default; }
-      #status { margin-top: 12px; font-size: 12px; color: #5f6368; min-height: 18px; white-space: pre-wrap; }
-      #status.error { color: #d93025; }
-      .hint { color: #80868b; font-size: 11px; margin-top: 2px; }
+      #status { margin-top: 12px; font-size: 12px; color: var(--dt-muted); min-height: 18px; white-space: pre-wrap; }
+      #status.error { color: var(--dt-error); }
+      .hint { color: var(--dt-muted); font-size: 11px; margin-top: 2px; }
     </style>
   </head>
   <body>

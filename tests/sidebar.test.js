@@ -104,6 +104,12 @@ describe("Sidebar.html structure", () => {
   it("labels the endpoint hint through i18n (R5)", () => {
     expect(html).toMatch(/id="endpoint-hint"[^>]*data-i18n="endpointHint"/);
   });
+
+  it("follows the host color scheme instead of hard-coding a white sidebar", () => {
+    expect(html).toContain("prefers-color-scheme: dark");
+    expect(html).toContain("var(--dt-bg)");
+    expect(html).not.toContain("margin: 12px; color: #202124");
+  });
 });
 
 describe("Sidebar rendering (real page script)", () => {
