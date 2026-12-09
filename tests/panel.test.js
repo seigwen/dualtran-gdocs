@@ -163,6 +163,14 @@ describe("saveAndTranslate / saveSettings", () => {
     expect(g.getSettings().model).toBe("deepseek-v4-pro");
   });
 
+  it("stores user settings and API keys in user properties, never script properties", () => {
+    const { g, storage } = boot({ fetchImpl: fetchOk });
+    g.saveSettings({ provider: "openai", apiKey: "sk-user-private" });
+    expect(g.getSettings().apiKey).toBe("sk-user-private");
+    expect([...storage.props.keys()]).not.toContain("apiKey");
+    expect([...storage.userProps.keys()]).toContain("apiKey");
+  });
+
   it("returns a translated failure when nothing is selected", () => {
     const { g } = boot({ fetchImpl: fetchOk, locale: "zh_TW" });
     const result = g.saveAndTranslate({ target: "ja" });

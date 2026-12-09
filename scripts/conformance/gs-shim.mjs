@@ -25,23 +25,29 @@ export function readRepoFile(relative) {
 /** In-memory PropertiesService/CacheService stand-ins (one script's worth of storage). */
 export function createStorage() {
   const props = new Map();
+  const userProps = new Map();
   const cache = new Map();
-  const propsService = {
-    getProperty: (key) => (props.has(key) ? props.get(key) : null),
-    setProperty: (key, value) => {
-      props.set(key, String(value));
-      return propsService;
-    },
-    deleteProperty: (key) => {
-      props.delete(key);
-      return propsService;
-    },
-    getProperties: () => Object.fromEntries(props),
-    setProperties: (values) => {
-      for (const [key, value] of Object.entries(values)) props.set(key, String(value));
-      return propsService;
-    },
+  const makePropsService = (store) => {
+    const service = {
+      getProperty: (key) => (store.has(key) ? store.get(key) : null),
+      setProperty: (key, value) => {
+        store.set(key, String(value));
+        return service;
+      },
+      deleteProperty: (key) => {
+        store.delete(key);
+        return service;
+      },
+      getProperties: () => Object.fromEntries(store),
+      setProperties: (values) => {
+        for (const [key, value] of Object.entries(values)) store.set(key, String(value));
+        return service;
+      },
+    };
+    return service;
   };
+  const propsService = makePropsService(props);
+  const userPropsService = makePropsService(userProps);
   const cacheService = {
     get: (key) => (cache.has(key) ? cache.get(key) : null),
     put: (key, value) => {
@@ -53,7 +59,7 @@ export function createStorage() {
       return cacheService;
     },
   };
-  return { props, cache, propsService, cacheService, clear: () => { props.clear(); cache.clear(); } };
+  return { props, userProps, cache, propsService, userPropsService, cacheService, clear: () => { props.clear(); userProps.clear(); cache.clear(); } };
 }
 
 /**
@@ -90,7 +96,7 @@ export function loadAddon({ sources, storage = createStorage(), locale = "en", f
     isNaN,
   };
 
-  sandbox.PropertiesService = { getScriptProperties: () => storage.propsService };
+  sandbox.PropertiesService = { getScriptProperties: () => storage.propsService, getUserProperties: () => storage.userPropsService };
   sandbox.CacheService = { getScriptCache: () => storage.cacheService };
   sandbox.Session = { getActiveUserLocale: () => locale };
   sandbox.UrlFetchApp = {
