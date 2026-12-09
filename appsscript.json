@@ -23,7 +23,7 @@
   "addOns": {
     "common": {
       "name": "DualTran Translate",
-      "logoUrl": "https://seigwen.github.io/DualTran-extension/assets/store/1-bilingual.png"
+      "logoUrl": "https://seigwen.github.io/DualTran-extension/assets/icon-128.png"
     },
     "docs": {
       "homepageTrigger": { "runFunction": "onDocsHomepage" }
