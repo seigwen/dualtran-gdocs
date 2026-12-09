@@ -6,6 +6,8 @@
  */
 
 var PROPS = PropertiesService.getScriptProperties();
+/** Per-user settings (including API keys) must never live in script properties: those are shared by every installer. */
+var USER_PROPS = PropertiesService.getUserProperties();
 /**
  * SPEC 2.1: a fresh install has no AI provider. `provider: ""` is the unconfigured state — the
  * sidebar shows a disabled "Select a provider" placeholder and nothing is sent until the user
@@ -50,7 +52,7 @@ function showSidebar() {
 function getSettings() {
   var settings = {};
   Object.keys(DEFAULTS).forEach(function (key) {
-    var stored = PROPS.getProperty(key);
+    var stored = USER_PROPS.getProperty(key);
     settings[key] = stored === null || stored === "" ? DEFAULTS[key] : stored;
   });
   return settings;
@@ -62,16 +64,16 @@ function saveSettings(patch) {
     if (SETTING_KEYS.indexOf(key) !== -1) {
       var value = patch[key] === null || patch[key] === undefined ? "" : String(patch[key]).trim();
       if (value === "") {
-        PROPS.deleteProperty(key);
+        USER_PROPS.deleteProperty(key);
       } else {
-        PROPS.setProperty(key, value);
+        USER_PROPS.setProperty(key, value);
       }
     }
   });
   // The model list belongs to the provider: switching provider without naming a model
   // must not leave the old provider's model stored (and sent) under the new one.
   if (patch && patch.provider && previous.provider !== String(patch.provider) && !patch.model) {
-    PROPS.deleteProperty("model");
+    USER_PROPS.deleteProperty("model");
   }
   return getSettings();
 }
