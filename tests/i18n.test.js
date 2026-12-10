@@ -34,6 +34,11 @@ const PANEL_KEYS = [
   "providerPlaceholder",
   "providerRequiredForModel",
   "providerRequiredError",
+  // FEEDBACK SPEC 1.0.0 — the sidebar's feedback block.
+  "btnFeedback",
+  "feedbackIntro",
+  "feedbackOpenIssue",
+  "feedbackSendEmail",
 ];
 
 describe("locale matrix", () => {

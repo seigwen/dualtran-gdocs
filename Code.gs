@@ -182,6 +182,8 @@ function getPanelData() {
     providerPlaceholder: ui.providerPlaceholder,
     providerRequiredForModel: ui.providerRequiredForModel,
     providerRequiredError: ui.providerRequiredError,
+    // FEEDBACK SPEC 1.0.0: pre-built destinations for the sidebar's two links.
+    feedback: DUALTranFeedbackLinks(),
   };
 }
 
