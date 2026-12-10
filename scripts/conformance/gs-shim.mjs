@@ -69,7 +69,7 @@ export function createStorage() {
  * without editing this shim.
  */
 export function loadAddon({ sources, storage = createStorage(), locale = "en", fetchImpl = null } = {}) {
-  const files = sources ?? ["Core.gs", "I18N.gs", "Code.gs"].filter((file) => {
+  const files = sources ?? ["Core.gs", "I18N.gs", "Feedback.gs", "Code.gs"].filter((file) => {
     try {
       readRepoFile(file);
       return true;

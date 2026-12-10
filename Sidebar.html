@@ -67,6 +67,11 @@
     </div>
 
     <button id="run" data-i18n="translate">Translate selection</button>
+    <div class="feedback" id="feedback">
+      <div class="hint" data-i18n="feedbackIntro">Found a bug? Open a GitHub issue with your version and system already filled in — or email us instead.</div>
+      <a id="feedbackIssue" class="feedback-link" data-i18n="btnFeedback" href="#" target="_blank" rel="noopener">Report a problem</a>
+      <a id="feedbackEmail" class="feedback-link" href="#" target="_blank" rel="noopener">seigwen@gmail.com</a>
+    </div>
     <div id="status"></div>
 
     <script>
@@ -221,6 +226,12 @@
         el("status").textContent = "";
         el("status").className = "";
         endpointDirty = false;
+        // FEEDBACK SPEC 1.0.0: the server pre-builds both destinations; the page
+        // only paints them onto plain links (no network call of its own).
+        if (panel.feedback) {
+          el("feedbackIssue").href = panel.feedback.issueUrl;
+          el("feedbackEmail").href = panel.feedback.mailtoUrl;
+        }
         syncRunState();
       }
 

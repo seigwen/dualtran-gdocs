@@ -10,7 +10,8 @@
     "test": "vitest run",
     "conformance": "node scripts/conformance/run.mjs",
     "i18n:sync": "node scripts/i18n-sync.mjs",
-    "verify": "npm test && npm run conformance"
+    "verify": "npm test && npm run feedback && npm run conformance",
+    "feedback": "vitest run tests/feedback.test.js"
   },
   "keywords": [],
   "author": "",
